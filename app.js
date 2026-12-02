@@ -1,18 +1,23 @@
 const express = require('express');
 const connectDB = require('./config/db');
 
+const authRoutes = require('./routes/authRoutes');
+const profileRoutes = require('./routes/profileRoutes');
+const episodeRoutes = require('./routes/episodeRoutes');
+
 const app = express();
 
 connectDB();
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Маршруты подключаются сюда при добавлении папки routes
-// app.use('/api/auth', require('./routes/authRoutes'));
-// app.use('/api/profile', require('./routes/profileRoutes'));
-// app.use('/api/episodes', require('./routes/episodeRoutes'));
+// Подключение маршрутов API
+app.use('/api/auth', authRoutes);
+app.use('/api/profile', profileRoutes);
+app.use('/api/episodes', episodeRoutes);
 
 const PORT = 3000;
 app.listen(PORT, () => {
-  console.log(`Сервер запущен на порту ${PORT}`);
+  console.log(`Сервер запущен на порту: ${PORT}`);
 });
